@@ -1,0 +1,74 @@
+spring:
+  application:
+    name: inova-livros
+
+  # Configurações do Datasource (Supabase)
+  datasource:
+    url: jdbc:postgresql://db.loernctmuzbylyjvgeri.supabase.co:5432/postgres?user=postgres&password=livrosinova123
+    username: postgres
+    password: livrosinova123
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 20000
+      idle-timeout: 300000
+      max-lifetime: 1200000
+
+  # Configurações do JPA/Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: validate # usar 'validate', 'update', 'create' ou 'create-drop' conforme necessário
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        use_sql_comments: true
+        jdbc:
+          batch_size: 20
+          fetch_size: 50
+        order_inserts: true
+        order_updates: true
+    show-sql: true
+    open-in-view: false
+  flyway:
+    enabled: false
+
+  # Configurações de devtools (opcional, remover em produção)
+  devtools:
+    restart:
+      enabled: true
+    livereload:
+      enabled: true
+
+# Configurações do servidor
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  compression:
+    enabled: true
+    min-response-size: 1024
+
+# Logging
+logging:
+  level:
+    root: INFO
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/aplicacao.log
+
+# Informações da aplicação
+info:
+  app:
+    name: Livros Inova
+    description: Aplicação Spring Boot 4.0.5 com Supabase
+    version: 1.0.0
+    encoding: UTF-8
+    java:
+      version: 25
